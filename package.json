@@ -1,0 +1,75 @@
+{
+  "name": "model-file-grouper",
+  "displayName": "Model File Grouper",
+  "description": "Groups files by model name from app/Models directory",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "modelFileGrouper",
+          "name": "Model Files",
+          "icon": "$(files)",
+          "contextualTitle": "Model File Grouper"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "modelFileGrouper.refresh",
+        "title": "Refresh Model Files",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "modelFileGrouper.openFile",
+        "title": "Open File"
+      },
+      {
+        "command": "modelFileGrouper.selectCurrentFile",
+        "title": "Select Current File in Tree View",
+        "icon": "$(location)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "modelFileGrouper.refresh",
+          "when": "view == modelFileGrouper",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "modelFileGrouper.selectCurrentFile",
+          "when": "view == modelFileGrouper",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "modelFileGrouper.selectCurrentFile",
+        "key": "ctrl+shift+s",
+        "when": "view == modelFileGrouper"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  }
+}
